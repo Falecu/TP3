@@ -3,6 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Visualisation de l'évolution du tonnage de déchets en déchetterie par département entre 2009 et 2011 en France</title>
+    <title>Évolution du tonnage de déchets en déchèterie par département (2009-2021)</title>
     <link rel="stylesheet" href="style.css">
 </head>
+<body>
+<div id="chart"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script>
+const width = 900;
+const height = 800;
+const carte = d3.select("#chart")
+  .append("svg")
+  .attr("width", width)
+  .attr("height", height);
+const proj = d3.geoConicConformal()
+  .center([2.454071, 46.279229])
+  .scale(2800)
+  .translate([width / 2, height / 2]);
+const chemin = d3.geoPath().projection(proj);
+
+d3.json("departements-version-simplifiee.geojson").then((geo) => {
+  console.log(geo.features.length);
+  carte.selectAll("path")
+    .data(geo.features)
+    .join("path")
+    .attr("d", chemin)
+    .attr("fill", "#ddd")
+    .attr("stroke", "#fff");
+});
+</script>
+</body>
+</html>

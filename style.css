@@ -12,3 +12,8 @@ body {
 #legende .barre {
   height: 10px;
 }
+
+svg {
+  display: block;
+  margin: 0 auto;
+}
