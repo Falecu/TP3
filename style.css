@@ -1,0 +1,14 @@
+body {
+  margin: 1.5rem;
+  font-family: sans-serif;
+}
+
+#tooltip {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#legende .barre {
+  height: 10px;
+}
