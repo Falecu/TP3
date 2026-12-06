@@ -7,7 +7,13 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div style="margin: 1.5rem 0;">
+  <label for="slider">Année : <span id="annee-label">2009</span></label><br>
+  <input id="slider" type="range" value="0" min="0" max="6" step="1" style="width: 280px;">
+</div>
+
 <div id="chart"></div>
+<div id="tooltip"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="script.js"></script>
